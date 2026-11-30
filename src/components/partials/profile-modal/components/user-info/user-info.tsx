@@ -75,7 +75,7 @@ const UserInfo = ({
 			payload: {
 				id: Date.now(),
 				messages: [],
-				oppponent: {
+				opponent: {
 					id: userInfo.id,
 					name: userInfo.name,
 					surname: userInfo.surname,

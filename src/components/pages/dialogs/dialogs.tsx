@@ -43,7 +43,7 @@ const Dialogs = () => {
 	const [userProfileModalInfo, setUserProfileModalInfo] = useState<{ open: boolean}>({ open: false });
 	const [isDialogListUpdatingAllowed, setIsDialogListUpdatingAllowed] = useState<boolean>(true);
 	const user = useSelector((state: RootState) => state.user.user);
-	//const temporaryDialogInfo = useSelector((state: RootState) => state.temporaryDialogInfo.dialog);
+	const temporaryDialogInfo = useSelector((state: RootState) => state.temporaryDialogInfo.dialog);
 	const scrollRequestTokenRef = useRef(0);
 	const navigate = useNavigate();
 
@@ -435,7 +435,10 @@ const Dialogs = () => {
 
 				if (id) {
 					if (isDialogListUpdatingAllowed) {
-						if (currentType.current === "dialog") {
+						if (temporaryDialogInfo) {
+							setDialogInfo(temporaryDialogInfo);
+						}
+						else if (currentType.current === "dialog") {
 							const dialogRes = await getDialogInfo(Number(id));
 							setDialogInfo({
 								id: dialogRes.data.dialog.id,
@@ -472,14 +475,6 @@ const Dialogs = () => {
 
 		return () => window.removeEventListener("resize", handleResize);
 	}, []);
-	
-	/*
-	useEffect(() => {
-		if (temporaryDialogInfo) {
-			setDialogInfo(temporaryDialogInfo);
-		}
-	}, [temporaryDialogInfo]);
-	*/
 
 	if (!isLoading) {
 		return (

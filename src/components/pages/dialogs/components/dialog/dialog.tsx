@@ -44,7 +44,7 @@ const Dialog = memo(({
 	handleScrollToMessageHandled,
 	handleFetchDataBeforeScrollToBottom
 }: IDialogProps) => {
-
+	
 	useEffect(() => {
 		if (dialogInfo) {
 			readMessages(dialogInfo?.id, dialogInfo?.opponent.id)
