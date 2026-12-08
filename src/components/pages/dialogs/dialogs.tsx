@@ -194,13 +194,11 @@ const Dialogs = () => {
 					if (dialogListItem.id === dialogInfo?.id || dialogListItem.id === chatInfo?.id) {
 						return {
 							...dialogListItem,
-							lastMessage: dialogListItem.lastMessage 
-								? {
-									id: dialogListItem.lastMessage.id,
-									text: message.text !== "" ? message.text : "Файл",
-									date: message.date
-								} 
-								: null
+							lastMessage: {
+								id: message.id,
+								text: message.text !== "" ? message.text : "Файл",
+								date: message.date
+							}
 						};
 					}
 					return dialogListItem;

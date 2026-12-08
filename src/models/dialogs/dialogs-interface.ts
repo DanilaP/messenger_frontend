@@ -128,3 +128,10 @@ export interface IIsDialogBetweenUsersExistsResponse {
         dialogId: number | null
     }
 }
+
+export interface ICreateDialogResponse {
+    data: {
+        message: string,
+        dialogId: number
+    }
+}

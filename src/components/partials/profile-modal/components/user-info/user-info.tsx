@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import { rootStore } from "../../../../../stores/root/root";
 import { LuMessageCircleMore } from "react-icons/lu";
 import { useLocation, useNavigate } from "react-router";
+import { createDialog, isDialogsBetweenUsersExists } from "../../../../../models/dialogs/dialogs-api";
 import type { IUser } from "../../../../../models/user/user-interface";
 import type { IChangeUserAvatarResponse, IUserProfileInfo } from "../../../../../models/user-profile/user-profile-interface";
 import Cropper from "../../../cropper/cropper";
 import dayjs from "dayjs";
 import "./user-info.scss";
-import { isDialogsBetweenUsersExists } from "../../../../../models/dialogs/dialogs-api";
 
 export interface IUserInfoProps {
 	user: IUser;
@@ -69,20 +69,16 @@ const UserInfo = ({
 	};
 
 	const handleNavigateToDialog = () => {
-		navigate(`/main/dialogs/initial`);
-		rootStore.dispatch({ 
-			type: "SET_DIALOG",
-			payload: {
-				id: Date.now(),
-				messages: [],
-				opponent: {
-					id: userInfo.id,
-					name: userInfo.name,
-					surname: userInfo.surname,
-					avatar: userInfo.avatar
-				}
-			} 
-		});
+		if (!dialogId) {
+			createDialog(userInfo.id)
+			.then((res) => {
+				navigate(`/main/dialogs/${res.data.dialogId}`);
+			})
+			.catch(error => console.error(error));
+		}
+		else {
+			navigate(`/main/dialogs/${dialogId}`);
+		}
 	};
 
 	useEffect(() => {
