@@ -1,7 +1,6 @@
 import { useSelector } from "react-redux";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { deleteDialog, getDialogInfo, getDialogsList } from "../../../models/dialogs/dialogs-api";
-import { parseCustomDate } from "../../../helpers/parsers/parsers";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { Modal } from "antd";
 import { deleteChat, getChatInfoById, getChatsList } from "../../../models/chats/chats-api";
@@ -13,6 +12,7 @@ import DialogsList from "./components/dialogs-list/dialogs-list";
 import Dialog from "./components/dialog/dialog";
 import Loader from "../../partials/loader/loader";
 import ProfileModal from "../../partials/profile-modal/profile-modal";
+import moment from "moment";
 import "./dialogs.scss";
 
 export interface IChatsAndDialogsList {
@@ -230,17 +230,40 @@ const Dialogs = () => {
 		});
 	};
 
-	const handleSortDialogsListByLastMessageDate = (currentDialogList: IChatsAndDialogsList[]) => {
+	const handleSortDialogsListByLastMessageDate = (
+		currentDialogList: IChatsAndDialogsList[]
+	) => {
+		const DATE_FORMAT = 'DD.MM.YYYY HH:mm:ss';
 		const result = [...currentDialogList];
+
 		result.sort((a, b) => {
-			let dateA, dateB = null;
-			if (a.lastMessage?.date && b.lastMessage?.date) {
-				dateA = parseCustomDate(a.lastMessage.date);
-				dateB = parseCustomDate(b.lastMessage.date);
+			const hasMessageA = a.lastMessage != null;
+			const hasMessageB = b.lastMessage != null;
+
+			// Чаты без lastMessage — всегда в самом верху
+			if (!hasMessageA && !hasMessageB) return 0;
+			if (!hasMessageA) return -1;
+			if (!hasMessageB) return 1;
+
+			// Оба имеют lastMessage — сравниваем даты по убыванию
+			const dateA = a.lastMessage!.date
+				? moment(a.lastMessage!.date, DATE_FORMAT, true)
+				: null;
+			const dateB = b.lastMessage!.date
+				? moment(b.lastMessage!.date, DATE_FORMAT, true)
+				: null;
+
+			const isValidA = dateA?.isValid() ?? false;
+			const isValidB = dateB?.isValid() ?? false;
+
+			if (isValidA && isValidB) {
+				return dateB!.valueOf() - dateA!.valueOf();
 			}
-			if (dateA && dateB) return dateB.getTime() - dateA.getTime();
-			return 1;
+			if (isValidA) return -1;
+			if (isValidB) return 1;
+			return 0;
 		});
+
 		return result;
 	};
 
@@ -344,8 +367,9 @@ const Dialogs = () => {
 			image: chat.image || "",
 			lastMessage: null
 		};
-		setFilteredDialogsList([...dialogsList, newChatInfo]);
-		setDialogsList([...dialogsList, newChatInfo]);
+		const sortedData = handleSortDialogsListByLastMessageDate([...dialogsList, newChatInfo]);
+		setFilteredDialogsList(sortedData);
+		setDialogsList(sortedData);
 	};
 
 	const handleSeatchDialog = (value: string) => {
