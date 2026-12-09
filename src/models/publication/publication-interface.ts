@@ -9,12 +9,27 @@ export interface IPublication {
     userId: number,
     text: string,
     date: string,
-    file: IPublicationFile
+    file: IPublicationFile,
+    archived: boolean
 }
 
 export interface IGetPublicationsResponse {
     data: {
         message: string,
         publications: IPublication[]
+    }
+}
+
+export interface ICreatePublicationsResponse {
+    data: {
+        message: string,
+        publications: IPublication
+    }
+}
+
+export interface IChangePublicationsResponse {
+    data: {
+        message: string,
+        updatedFileUrl?: string
     }
 }

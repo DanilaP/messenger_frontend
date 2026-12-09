@@ -1,7 +1,7 @@
+import type { IGetUserInfoResponse, IRegistrationResponse, IUser } from "./user-interface";
 import $api from "../../configs/axios";
-import type { IUser } from "./user-interface";
 
-export const registration = async (userInfo: Partial<IUser>) => {
+export const registration = async (userInfo: Partial<IUser>): Promise<IRegistrationResponse> => {
 	const response = $api.post("/auth/registration", { ...userInfo });
 	return response;
 };
@@ -16,7 +16,7 @@ export const logout = async () => {
 	return response;
 };
 
-export const getUserInfo = async () => {
+export const getUserInfo = async (): Promise<IGetUserInfoResponse> => {
 	const response = $api.get("/users/profile");
 	return response;
 };
