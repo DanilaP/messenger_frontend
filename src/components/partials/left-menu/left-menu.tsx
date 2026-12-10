@@ -3,8 +3,10 @@ import { logout } from "../../../models/user/user-api";
 import { useSelector } from "react-redux";
 import { RiAccountCircle2Fill } from "react-icons/ri";
 import { HiMiniChatBubbleLeftEllipsis } from "react-icons/hi2";
+import { TiContacts } from "react-icons/ti";
 import { useState, type ReactNode } from "react";
 import { Modal } from "antd";
+import { ContactsModal } from "../contacts-modal/contacts-modal";
 import type { RootState } from "../../../stores/root/root";
 import MenuItem from "./components/item/item";
 import MenuFooter from "./components/menu-footer/menu-footer";
@@ -55,6 +57,22 @@ const LeftMenu = ({ handleCloseMenu }: ILeftMenuProps) => {
 		});
 	};
 
+	const handleContactsClick = () => {
+		setModalInfo({
+			open: !modalInfo.open,
+			component: user?.id && <ContactsModal />,
+			title: "Контакты"
+		});
+	};
+
+	const handleCloseModal = () => {
+		setModalInfo({
+			open: false,
+			component: null,
+			title: ""
+		})
+	}
+
 	const menuItems = [
 		{
 			title: "Аккаунт",
@@ -67,6 +85,12 @@ const LeftMenu = ({ handleCloseMenu }: ILeftMenuProps) => {
 			subtitle: "Ваши сообщения, чаты и группы",
 			icon: <HiMiniChatBubbleLeftEllipsis color="06d633" />,
 			handleClick: handleDialogsClick
+		},
+		{
+			title: "Контакты",
+			subtitle: "Ваши друзья, знакомые, коллеги",
+			icon: <TiContacts color="#9214e0" />,
+			handleClick: handleContactsClick
 		}
 	];
 
@@ -93,12 +117,20 @@ const LeftMenu = ({ handleCloseMenu }: ILeftMenuProps) => {
 					destroyOnHidden
 					footer={ null }
 					open={ modalInfo.open }
-					onCancel={ handleProfileClick }
+					onCancel={ handleCloseModal }
 					centered
 				>
 					{ modalInfo.component }
 				</Modal>
-				
+				<Modal
+					destroyOnHidden
+					footer={ null }
+					open={ modalInfo.open }
+					onCancel={ handleCloseModal }
+					centered
+				>
+					{ modalInfo.component }
+				</Modal>
 			</div>
 		</div>
 	);
