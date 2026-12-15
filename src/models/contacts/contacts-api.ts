@@ -1,4 +1,4 @@
-import type { IChangeContactResponse, ICreateContactResponse, IDeleteContactResponse, IGetContactsResponse } from "./contacts-interface";
+import type { IChangeContactNameResponse, ICreateContactResponse, IDeleteContactResponse, IGetContactsResponse } from "./contacts-interface";
 import $api from "../../configs/axios";
 
 export const getContacts = async (): Promise<IGetContactsResponse> => {
@@ -16,7 +16,7 @@ export const deleteContact = async (): Promise<IDeleteContactResponse> => {
     return response;
 };
 
-export const changeContact = async (): Promise<IChangeContactResponse> => {
+export const changeContactName = async (): Promise<IChangeContactNameResponse> => {
     const response = $api.patch("/contacts");
     return response;
 };

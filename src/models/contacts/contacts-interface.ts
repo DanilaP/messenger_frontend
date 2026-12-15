@@ -28,9 +28,9 @@ export interface IDeleteContactResponse {
     }
 }
 
-export interface IChangeContactResponse {
+export interface IChangeContactNameResponse {
     data: {
         message: string,
-        updatedContact: IContact
+        updatedContactName: string
     }
 }
