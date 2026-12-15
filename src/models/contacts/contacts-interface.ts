@@ -11,14 +11,14 @@ export interface IContact {
 export interface IGetContactsResponse {
     data: {
         message: string,
-        conctacts: IContact[]
+        contacts: IContact[]
     }
 }
 
 export interface ICreateContactResponse {
     data: {
         message: string,
-        conctact: IContact
+        contact: IContact
     }
 }
 

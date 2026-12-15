@@ -1,0 +1,26 @@
+.contacts-list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 3px solid white;
+    padding-left: 20px;
+    position: relative;
+    cursor: pointer;
+    
+    &:hover {
+        border-color: var(--default-color);
+
+        & .contact-settings {
+            display: block;
+        }
+    }
+
+    .contact-avatar {
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-size: cover;
+        }
+    }
+}

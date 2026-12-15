@@ -1,0 +1,19 @@
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 10px;
+    background-color: var(--bg-color);
+    padding: 10px;
+    position: relative;
+
+    & .add-contacts {
+        position: absolute;
+        right: 10px;
+
+        &-button {
+            height: 25px;
+            font-size: 14px;
+        }
+    }
+}
