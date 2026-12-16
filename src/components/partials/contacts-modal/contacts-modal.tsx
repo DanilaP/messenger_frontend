@@ -36,6 +36,7 @@ export const ContactsModal = () => {
         deleteContact(contactId)
         .then(() => {
             setContacts(contacts.filter(el => el.id !== contactId));
+            handleCloseModal();
         })
         .catch(error => console.error(error));
     };
