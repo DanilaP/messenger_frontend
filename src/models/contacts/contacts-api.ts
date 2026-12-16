@@ -11,8 +11,8 @@ export const createContact = async (): Promise<ICreateContactResponse> => {
     return response;
 };
 
-export const deleteContact = async (): Promise<IDeleteContactResponse> => {
-    const response = $api.delete("/contacts");
+export const deleteContact = async (contactId: number): Promise<IDeleteContactResponse> => {
+    const response = $api.delete(`/contacts?contactId=${ contactId }`);
     return response;
 };
 

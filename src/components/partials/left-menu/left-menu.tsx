@@ -122,15 +122,6 @@ const LeftMenu = ({ handleCloseMenu }: ILeftMenuProps) => {
 				>
 					{ modalInfo.component }
 				</Modal>
-				<Modal
-					destroyOnHidden
-					footer={ null }
-					open={ modalInfo.open }
-					onCancel={ handleCloseModal }
-					centered
-				>
-					{ modalInfo.component }
-				</Modal>
 			</div>
 		</div>
 	);
