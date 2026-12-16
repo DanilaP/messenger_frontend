@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { deleteContact, getContacts } from '../../../models/contacts/contacts-api';
 import { ContactsList } from './components/contacts-list/contacts-list';
-import { Header } from './components/header/header';
+import { ContactsHeader } from './components/header/header';
 import { Modal } from 'antd';
 import { DeleteContactForm } from './components/delete-contact-form/delete-contact-form';
 import type { IContact } from '../../../models/contacts/contacts-interface';
@@ -51,7 +51,7 @@ export const ContactsModal = () => {
 
     return (
         <div className='contacts-modal'>
-            <Header contactsCount = { contacts.length } />
+            <ContactsHeader contactsCount = { contacts.length } />
             <ContactsList 
                 contacts = { contacts } 
                 handleOpenModal = { handleOpenModal }

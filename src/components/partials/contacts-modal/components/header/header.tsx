@@ -6,9 +6,9 @@ interface IHeaderProps {
     contactsCount: number,
 }
 
-export const Header = ({ contactsCount }: IHeaderProps) => {
+export const ContactsHeader = ({ contactsCount }: IHeaderProps) => {
     return (
-        <div className='header'>
+        <div className='contacts-header'>
             <RiContactsBookFill color="var(--default-color)" fontSize={20} />
             <div className="contacts-count">Всего контактов: { contactsCount }</div>
             <div className="add-contacts">
